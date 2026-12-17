@@ -1,267 +1,285 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bestlibu — Ruang Riset, Sastra & Gagasan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BESTI.ID — Liputan Besti & Rak Diskusi Buku</title>
+
+  <!-- Google Fonts: Inter & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#111114',
+            gold: '#d4af37',
+            'gold-bright': '#facc15',
+            muted: '#9a9a9e',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
 </head>
-<body>
+<body class="bg-obsidian text-[#F4F4F5] antialiased selection:bg-[#d4af37]/30 selection:text-white">
 
-    <!-- Bar Transparan Utama -->
-    <header class="glass-bar">
-        <div class="nav-wrap">
-            <div class="brand" onclick="switchMode('umum')">
-                BEST<span>libu</span>
-            </div>
+  <!-- ==================== PREMIUM BLUR TRANSPARENT BAR ==================== -->
+  <header id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <a href="#home" onclick="filterCategory('SEMUA')" class="text-2xl tracking-tight flex items-baseline select-none group">
+        <span class="font-serif italic text-[30px] leading-none text-white group-hover:text-[#d4af37] transition-colors">besti</span><span class="font-sans font-semibold text-[16px] text-[#d4af37]">.id</span>
+      </a>
 
-            <!-- 3 Mode Aplikasi -->
-            <div class="mode-switcher">
-                <button class="mode-btn active" data-mode="umum" onclick="switchMode('umum')">UMUM</button>
-                <button class="mode-btn" data-mode="penulis" onclick="switchMode('penulis')">PENULIS</button>
-                <button class="mode-btn" data-mode="admin" onclick="switchMode('admin')">ADMIN</button>
-            </div>
+      <nav id="desktopNav" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.08] sharp-soft px-1.5 py-1">
+        <button data-cat="SEMUA" onclick="filterCategory('SEMUA')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-white bg-white/[0.1] border border-white/[0.1] transition-colors">Liputan</button>
+        <button data-cat="ESAI" onclick="filterCategory('ESAI')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Esai</button>
+        <button data-cat="REPORTASE" onclick="filterCategory('REPORTASE')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Reportase</button>
+        <button data-cat="GAYA HIDUP" onclick="filterCategory('GAYA HIDUP')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Gaya Hidup</button>
+        <button data-cat="KULTUR" onclick="filterCategory('KULTUR')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Kultur</button>
+        <a href="#rak-buku" class="sharp-soft px-4 py-1.5 text-xs font-medium text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">Rak Buku</a>
+      </nav>
 
-            <div class="nav-controls">
-                <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀ MODE TERANG</button>
-                <button class="btn-gold" onclick="openModal('authModal')">MASUK / DAFTAR</button>
-            </div>
+      <div class="hidden md:flex items-center gap-3">
+        <div class="relative flex items-center">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari liputan..."
+            class="sharp-soft w-40 focus:w-52 transition-all bg-white/[0.04] border border-white/[0.1] focus:border-[#d4af37]/60 py-1.5 pl-3.5 pr-8 text-xs text-white placeholder-[#71717a] outline-none"
+          />
+          <svg class="w-3.5 h-3.5 text-[#9a9a9e] absolute right-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
         </div>
-    </header>
+        <button id="authNavBtn" onclick="openAuthModal()" class="sharp-soft text-xs font-semibold text-[#09090b] bg-[#d4af37] hover:bg-[#e5c14d] px-4 py-2 transition-colors">
+          Masuk
+        </button>
+      </div>
 
-    <!-- =====================================
-         MODE 1: UMUM (Berita, Riset, Puisi)
-         ===================================== -->
-    <section id="view-umum" class="view-section active">
-        <main class="container">
-            <div class="hero-grid">
-                <div class="sharp-card" style="display:flex; flex-direction:column; justify-content:center;">
-                    <div class="hero-eyebrow">PERPUSTAKAAN UNU YOGYAKARTA × BESTLIBU</div>
-                    <h1 class="editorial-title hero-heading">
-                        We have <em>the best</em><br>
-                        <em>writers</em> in this space
-                    </h1>
-                    <p class="hero-desc">
-                        Ruang membaca riset, gagasan hasil diskusi, berita, humor, puisi, hingga karya ilmiah. Berikan apresiasi berupa <strong>Medali</strong> dan kirimkan ulasan Anda ke meja redaksi.
-                    </p>
-                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                        <button class="btn-gold" onclick="openModal('applyWriterModal')">DAFTAR JADI PENULIS</button>
-                        <button class="btn-outline" onclick="switchMode('penulis')">LIHAT FEED PENULIS</button>
-                    </div>
-                </div>
-
-                <div class="sharp-card">
-                    <div class="hero-eyebrow">SOROTAN VIDEO & DISKUSI</div>
-                    <div class="video-frame-wrap">
-                        <iframe id="heroVideo" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                        <button class="unmute-overlay" onclick="toggleMuteInfo()">🔇 Klik Ikon Speaker / Buka Video</button>
-                    </div>
-                    <h3 class="editorial-title" style="font-size:1.35rem;">Perdebatan <em>Paling Penting</em> dalam Sejarah Peradaban</h3>
-                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
-                        Video ditampilkan langsung dari YouTube / Instagram tanpa membebani penyimpanan server.
-                    </p>
-                </div>
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:20px;">
-                <h2 class="editorial-title" style="font-size:2rem;">Publikasi <em>Terbaru</em></h2>
-                <span style="font-size:0.8rem; color:var(--gold-bright); letter-spacing:0.1em;">URUTKAN: MEDALI TERTINGGI</span>
-            </div>
-
-            <div class="posts-grid" id="publicPostsGrid"></div>
-        </main>
-    </section>
-
-    <!-- =====================================
-         MODE 2: PENULIS (Gaya Instagram + Video)
-         ===================================== -->
-    <section id="view-penulis" class="view-section">
-        <main class="container">
-            <h2 class="editorial-title" style="font-size:2.4rem; margin-bottom:8px;">Studio <em>Penulis</em></h2>
-            <p style="color:var(--text-muted); margin-bottom:28px;">
-                Tulis gagasan, puisi, atau review buku layaknya mengunggah ke Instagram. Sertakan tautan video YouTube/Instagram. Setiap kiriman otomatis masuk antrean verifikasi Admin sebelum tayang di Bestlibu.
-            </p>
-
-            <div class="writer-layout">
-                <!-- Bar Menulis -->
-                <div class="sharp-card">
-                    <h3 class="editorial-title" style="font-size:1.5rem; margin-bottom:16px;">Buat <em>Kiriman Baru</em></h3>
-                    <form id="writerForm" onsubmit="submitWriterPost(event)">
-                        <div class="form-group">
-                            <label>KATEGORI KARYA</label>
-                            <select id="postType">
-                                <option value="RISET & DISKUSI">Riset & Diskusi</option>
-                                <option value="ESAI">Esai</option>
-                                <option value="PUISI">Puisi / Sajak</option>
-                                <option value="NOVEL">Novel / Cerita</option>
-                                <option value="HUMOR">Humor</option>
-                                <option value="REVIEW BUKU">Review Buku (Video)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>JUDUL TULISAN</label>
-                            <input type="text" id="postTitle" placeholder="Contoh: Filosofi Membaca di Era Digital" required>
-                        </div>
-                        <div class="form-group">
-                            <label>ISI TULISAN / CAPTION</label>
-                            <textarea id="postContent" rows="5" placeholder="Tulis riset, cerita, atau gagasanmu di sini..." required></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label>LINK VIDEO (OPSIONAL: YOUTUBE / INSTAGRAM)</label>
-                            <input type="url" id="postVideoUrl" placeholder="https://www.youtube.com/watch?v=... atau link Instagram">
-                        </div>
-                        <div class="form-group">
-                            <label>URL GAMBAR SAMPUL (OPSIONAL)</label>
-                            <input type="url" id="postThumb" placeholder="https://images.unsplash.com/...">
-                        </div>
-                        <button type="submit" class="btn-gold" style="width:100%;">KIRIM & MINTA VERIFIKASI ADMIN</button>
-                    </form>
-                </div>
-
-                <!-- Feed Tulisan Penulis -->
-                <div>
-                    <h3 class="editorial-title" style="font-size:1.5rem; margin-bottom:16px;">Feed & <em>Status Publikasi</em></h3>
-                    <div id="writerFeedList" style="display:flex; flex-direction:column; gap:20px;"></div>
-                </div>
-            </div>
-        </main>
-    </section>
-
-    <!-- =====================================
-         MODE 3: ADMIN (Dashboard Seleksi & Verifikasi)
-         ===================================== -->
-    <section id="view-admin" class="view-section">
-        <main class="container">
-            <h2 class="editorial-title" style="font-size:2.4rem; margin-bottom:8px;">Dashboard <em>Admin Bestlibu</em></h2>
-            <p style="color:var(--text-muted); margin-bottom:28px;">
-                Kendalikan verifikasi tulisan, seleksi kualifikasi pendaftar penulis (Novel/Puisi/Ilmiah), dan pilih komentar Dosen/Artis/Figur untuk ditampilkan di halaman utama.
-            </p>
-
-            <div class="writer-layout">
-                <div class="sharp-card">
-                    <h3 class="editorial-title" style="font-size:1.4rem; margin-bottom:16px;">Antrean Verifikasi <em>Tulisan</em></h3>
-                    <div id="adminPostsQueue" style="display:flex; flex-direction:column; gap:16px;"></div>
-                </div>
-
-                <div class="sharp-card">
-                    <h3 class="editorial-title" style="font-size:1.4rem; margin-bottom:16px;">Seleksi Kualifikasi <em>Penulis Baru</em></h3>
-                    <div id="adminAppsQueue" style="display:flex; flex-direction:column; gap:16px;"></div>
-                </div>
-            </div>
-        </main>
-    </section>
-
-    <!-- Footer Kontak Resmi sesuai Referensi Gambar -->
-    <footer class="contact-banner">
-        <span>📷 @perpustakaanunuyogya</span>
-        <span>📷 @bestlibu</span>
-        <span>📞 +62 877-7725-6230</span>
-        <span>🌐 lib.unu-jogja.ac.id</span>
-    </footer>
-
-    <!-- Modal Login / Lupa Sandi -->
-    <div class="modal-backdrop" id="authModal">
-        <div class="sharp-card modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-                <h3 class="editorial-title" style="font-size:1.6rem;">Akses <em>Akun Bestlibu</em></h3>
-                <button class="btn-outline" onclick="closeModal('authModal')">✕</button>
-            </div>
-            <div class="form-group">
-                <label>EMAIL</label>
-                <input type="email" id="loginEmail" placeholder="nama@gmail.com">
-            </div>
-            <div class="form-group">
-                <label>KATA SANDI</label>
-                <input type="password" id="loginPass" placeholder="••••••••">
-            </div>
-            <button class="btn-gold" style="width:100%; margin-bottom:10px;" onclick="alert('Login berhasil disimulasikan! Gunakan Supabase/Firebase Auth untuk produksi Google Login.'); closeModal('authModal');">MASUK SEKARANG</button>
-            <button class="btn-outline" style="width:100%; margin-bottom:12px;" onclick="alert('Mekanisme Google OAuth siap dihubungkan via Supabase Auth / Firebase Auth gratis.')">G   Masuk dengan Google</button>
-            <div style="text-align:center;">
-                <a href="#" onclick="alert('Link verifikasi lupa sandi akan dikirim ke email Anda via Supabase Auth / EmailJS.')" style="font-size:0.8rem; color:var(--gold-bright);">Lupa Kata Sandi?</a>
-            </div>
-        </div>
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden sharp-soft p-2 border border-white/15 text-white hover:bg-white/5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Modal Daftar Jadi Penulis (Verifikasi Google + Kualifikasi) -->
-    <div class="modal-backdrop" id="applyWriterModal">
-        <div class="sharp-card modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-                <h3 class="editorial-title" style="font-size:1.6rem;">Kualifikasi <em>Penulis</em></h3>
-                <button class="btn-outline" onclick="closeModal('applyWriterModal')">✕</button>
-            </div>
-            <form onsubmit="submitWriterApplication(event)">
-                <div class="form-group">
-                    <label>NAMA LENGKAP</label>
-                    <input type="text" id="appName" required>
-                </div>
-                <div class="form-group">
-                    <label>EMAIL GOOGLE (WAJIB TERVERIFIKASI)</label>
-                    <input type="email" id="appEmail" placeholder="anda@gmail.com" required>
-                </div>
-                <div class="form-group">
-                    <label>FOKUS KARYA</label>
-                    <select id="appCategory">
-                        <option value="Novel & Fiksi">Novel / Fiksi</option>
-                        <option value="Puisi & Sajak">Puisi & Sajak</option>
-                        <option value="Publikasi Ilmiah">Publikasi Ilmiah / Riset</option>
-                        <option value="Esai & Berita">Esai & Berita</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>ALASAN & SAMPEL ESAI / KUALIFIKASI</label>
-                    <textarea id="appEssay" rows="4" placeholder="Jelaskan alasan Anda dan lampirkan kutipan karya..." required></textarea>
-                </div>
-                <button type="submit" class="btn-gold" style="width:100%;">KIRIM KUALIFIKASI</button>
-            </form>
+    <div id="mobileMenu" class="md:hidden hidden bg-[#0d0d10]/95 backdrop-blur-xl border-b border-white/[0.08] px-6 py-4 space-y-2">
+      <button onclick="filterCategory('SEMUA'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white font-medium">Liputan</button>
+      <button onclick="filterCategory('ESAI'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Esai</button>
+      <button onclick="filterCategory('REPORTASE'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Reportase</button>
+      <button onclick="filterCategory('GAYA HIDUP'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Gaya Hidup</button>
+      <button onclick="filterCategory('KULTUR'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Kultur</button>
+      <a href="#rak-buku" onclick="toggleMobileMenu()" class="block py-2 text-sm text-[#d4af37] font-medium">Rak Diskusi Buku</a>
+      <div class="pt-3 border-t border-white/[0.08]">
+        <button onclick="openAuthModal(); toggleMobileMenu()" class="sharp-soft w-full py-2.5 text-xs font-semibold text-[#09090b] bg-[#d4af37]">Masuk / Pilih Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & AUTO-SLIDE CAROUSEL ==================== -->
+  <section id="home" class="relative pt-32 sm:pt-36 pb-14 hero-ambient overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex justify-center mb-6">
+        <span class="sharp-soft inline-flex items-center px-3.5 py-1 text-[11px] font-medium tracking-wider uppercase text-[#d4af37] bg-[#d4af37]/[0.08] border border-[#d4af37]/30">
+          Rubrik Utama • Liputan Besti
+        </span>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-6xl md:text-[66px] font-normal tracking-[-0.025em] leading-[1.08]">
+          Jurnalisme <span class="font-serif italic text-[#d4af37]">naratif</span>,
+          <br />
+          <span class="font-serif italic text-[#e4e4e7]">ilmiah</span> & <span class="font-serif italic text-[#d4af37]">sastra</span>
+        </h1>
+        <p class="mt-5 text-sm sm:text-[15px] text-[#9a9a9e] max-w-lg mx-auto leading-relaxed">
+          Laporan mendalam, esai kritis, serta arsip obrolan buku yang merawat akal sehat dari sudut-sudut kota.
+        </p>
+
+        <div id="userStatusBadge" class="mt-5 hidden justify-center">
+          <span class="sharp-soft inline-flex items-center gap-2 px-4 py-1.5 bg-white/[0.04] border border-white/[0.12] text-xs text-[#d4d4d8]">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-green-400"></span>
+            <span id="statusText"></span>
+          </span>
         </div>
+      </div>
+
+      <!-- 3-Card Auto-Slide Carousel -->
+      <div class="relative mt-14">
+        <button id="prevBtn" aria-label="Sebelumnya" class="sharp-soft absolute left-0 sm:left-2 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-[#141418]/90 border border-white/15 text-white hover:border-[#d4af37]/60 flex items-center justify-center transition-all backdrop-blur-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+
+        <button id="nextBtn" aria-label="Berikutnya" class="sharp-soft absolute right-0 sm:right-2 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-[#141418]/90 border border-white/15 text-white hover:border-[#d4af37]/60 flex items-center justify-center transition-all backdrop-blur-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <div id="headlineCarousel" class="relative grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto px-2 sm:px-8 items-stretch"></div>
+      </div>
+
+      <div id="carouselDots" class="flex justify-center items-center gap-2 mt-7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== DAFTAR LIPUTAN TERBARU ==================== -->
+  <section id="liputan" class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-white/[0.08]">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Arsip Editorial</span>
+        <h2 class="text-3xl sm:text-4xl font-normal tracking-[-0.02em] mt-1">
+          Liputan <span id="activeCategoryLabel" class="font-serif italic text-[#d4d4d8]">Terbaru</span>
+        </h2>
+      </div>
+      <p id="articleCount" class="text-xs text-[#9a9a9e]"></p>
     </div>
 
-    <!-- Modal Komentar & Medali Privat -->
-    <div class="modal-backdrop" id="commentModal">
-        <div class="sharp-card modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-                <h3 class="editorial-title" style="font-size:1.5rem;">Beri <em>Medali</em> & Komentar</h3>
-                <button class="btn-outline" onclick="closeModal('commentModal')">✕</button>
-            </div>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
-                Komentar bersifat privat untuk meja redaksi & penulis. Komentar pilihan dari Dosen, Artis, atau Figur Publik akan ditampilkan di halaman utama.
-            </p>
-            <form onsubmit="submitComment(event)">
-                <input type="hidden" id="commentPostId">
-                <div class="form-group">
-                    <label>NAMA ANDA</label>
-                    <input type="text" id="commentName" required>
-                </div>
-                <div class="form-group">
-                    <label>PERAN / BADGE</label>
-                    <select id="commentBadge">
-                        <option value="UMUM">Pembaca Umum</option>
-                        <option value="DOSEN">Dosen</option>
-                        <option value="ARTIS">Artis</option>
-                        <option value="FIGUR PUBLIK">Figur Publik</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>JUMLAH MEDALI (1 - 5)</label>
-                    <select id="commentMedal">
-                        <option value="5">🏅🏅🏅🏅🏅 (5 Medali)</option>
-                        <option value="4">🏅🏅🏅🏅 (4 Medali)</option>
-                        <option value="3">🏅🏅🏅 (3 Medali)</option>
-                        <option value="2">🏅🏅 (2 Medali)</option>
-                        <option value="1">🏅 (1 Medali)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>KOMENTAR ANDA</label>
-                    <textarea id="commentText" rows="3" required></textarea>
-                </div>
-                <button type="submit" class="btn-gold" style="width:100%;">KIRIM MEDALI & KOMENTAR</button>
-            </form>
-        </div>
+    <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ==================== RAK / TUMPUKAN BUKU DISKUSI ==================== -->
+  <section id="rak-buku" class="relative max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t border-white/[0.08]">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Arsip Obrolan & Literatur</span>
+        <h2 class="text-3xl sm:text-5xl font-normal tracking-[-0.02em] mt-1">
+          Rak <span class="font-serif italic text-[#d4af37]">Diskusi Buku</span>
+        </h2>
+      </div>
+      <p class="text-xs text-[#9a9a9e] max-w-sm">
+        Pilih salah satu punggung buku di rak untuk membaca jenis buku beserta deskripsi argumen dari hasil obrolan.
+      </p>
     </div>
 
-    <script src="/static/js/app.js"></script>
+    <div class="sharp-soft bg-[#0e0e11] border border-white/[0.08] p-6 sm:p-8">
+      <div id="bookShelf" class="flex items-end gap-3 overflow-x-auto no-scrollbar pb-4 pt-6 border-b border-[#d4af37]/25"></div>
+      <div id="bookDetailPanel" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"></div>
+    </div>
+  </section>
+
+  <!-- ==================== BENTO FOOTER ==================== -->
+  <footer class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 sharp-soft bg-[#111114] border border-white/[0.08] p-8 flex flex-col justify-between min-h-[190px]">
+        <div>
+          <a href="#home" class="text-2xl tracking-tight inline-flex items-baseline">
+            <span class="font-serif italic text-[30px] leading-none text-white">besti</span><span class="font-sans font-semibold text-[16px] text-[#d4af37]">.id</span>
+          </a>
+          <p class="mt-3 text-xs sm:text-sm text-[#9a9a9e] max-w-sm leading-relaxed">
+            Media alternatif yang merawat akal sehat dengan humor, empati, dan diskusi buku dari sudut-sudut kota.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="text-[11px] text-[#71717a]">© 2026 BESTI.ID — Hak Cipta Dilindungi.</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterCategory('SEMUA')" class="sharp-soft px-3 py-1 text-[11px] text-[#a1a1aa] hover:text-white bg-white/[0.03] border border-white/[0.08]">Liputan</button>
+            <button onclick="filterCategory('ESAI')" class="sharp-soft px-3 py-1 text-[11px] text-[#a1a1aa] hover:text-white bg-white/[0.03] border border-white/[0.08]">Esai</button>
+            <a href="#rak-buku" class="sharp-soft px-3 py-1 text-[11px] text-[#a1a1aa] hover:text-white bg-white/[0.03] border border-white/[0.08]">Rak Buku</a>
+            <button onclick="openAuthModal('penulis')" class="sharp-soft px-3 py-1 text-[11px] text-[#d4af37] bg-[#d4af37]/10 border border-[#d4af37]/30">Daftar Penulis</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 sharp-soft bg-[#111114] border border-white/[0.08] p-8 flex flex-col justify-between min-h-[190px]">
+        <div>
+          <h3 class="text-sm font-medium text-white mb-2">Kirim Tulisan ke Redaksi</h3>
+          <p class="text-xs text-[#9a9a9e] leading-relaxed">
+            Punya catatan diskusi buku atau hasil riset? Ajukan akun penulis untuk diverifikasi.
+          </p>
+        </div>
+        <button onclick="openAuthModal('penulis')" class="sharp-soft mt-6 w-full py-2.5 bg-[#d4af37] text-[#09090b] text-xs font-semibold hover:bg-[#e5c14d] transition-colors">
+          Ajukan Akun Penulis →
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL LOGIN (UMUM vs PENULIS) ==================== -->
+  <div id="authModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="sharp-soft relative w-full max-w-md bg-[#111114] border border-white/10 p-7 shadow-2xl">
+      <button onclick="closeAuthModal()" aria-label="Tutup" class="sharp-soft absolute top-5 right-5 w-8 h-8 bg-white/5 hover:bg-white/15 text-[#a1a1aa] hover:text-white flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <h3 class="text-2xl font-normal text-white">Masuk ke <span class="font-serif italic text-[#d4af37]">besti.id</span></h3>
+      <p class="mt-1 text-xs text-[#9a9a9e]">Pilih peran Anda untuk melanjutkan.</p>
+
+      <div class="sharp-soft mt-5 grid grid-cols-2 p-1 bg-white/[0.04] border border-white/[0.08]">
+        <button id="tabUmum" onclick="switchAuthTab('umum')" class="sharp-soft py-2 text-xs font-semibold bg-[#d4af37] text-[#09090b]">
+          Pembaca Umum
+        </button>
+        <button id="tabPenulis" onclick="switchAuthTab('penulis')" class="sharp-soft py-2 text-xs font-semibold text-[#9a9a9e] hover:text-white">
+          Penulis (Verifikasi)
+        </button>
+      </div>
+
+      <div id="panelUmum" class="mt-6 space-y-4">
+        <p class="text-xs text-[#a1a1aa] leading-relaxed">
+          Pembaca umum dapat langsung masuk menggunakan akun Google tanpa perlu menunggu verifikasi admin.
+        </p>
+        <button onclick="loginUmumGoogle()" class="sharp-soft w-full flex items-center justify-center gap-3 py-3 bg-white text-[#09090b] text-xs font-semibold hover:bg-[#e5e5e5] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          Lanjutkan dengan Google
+        </button>
+      </div>
+
+      <form id="panelPenulis" onsubmit="submitPenulisVerification(event)" class="mt-6 space-y-3 hidden">
+        <p class="sharp-soft text-[11px] text-[#d4af37] bg-[#d4af37]/10 border border-[#d4af37]/25 p-3 leading-relaxed">
+          Akun penulis memerlukan kualifikasi. Setelah dikirim, admin akan meninjau sebelum akun aktif.
+        </p>
+        <input id="penulisName" type="text" required placeholder="Nama Lengkap" class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] outline-none" />
+        <input id="penulisEmail" type="email" required placeholder="Email Google" class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] outline-none" />
+        <select id="penulisCategory" class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white outline-none">
+          <option value="ESAI">Esai & Opini</option>
+          <option value="REPORTASE">Reportase & Liputan</option>
+          <option value="GAYA HIDUP">Gaya Hidup</option>
+          <option value="KULTUR">Kultur & Sastra</option>
+        </select>
+        <textarea id="penulisEssay" rows="3" required placeholder="Alasan & contoh singkat karya..." class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] outline-none resize-none"></textarea>
+        <button type="submit" class="sharp-soft w-full py-3 bg-[#d4af37] text-[#09090b] text-xs font-semibold hover:bg-[#e5c14d]">
+          Kirim Pengajuan Verifikasi Penulis
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DETAIL ARTIKEL ==================== -->
+  <div id="articleModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6" onclick="closeArticleModal(event)">
+    <div class="sharp-soft relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#111114] border border-white/10 shadow-2xl">
+      <button onclick="closeArticleModal()" aria-label="Tutup" class="sharp-soft sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 bg-black/75 border border-white/15 text-white flex items-center justify-center hover:bg-white/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="articleModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="sharp-soft fixed bottom-6 right-6 z-[110] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#16161a] border border-[#d4af37]/40 text-white text-xs px-5 py-3 shadow-2xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="/static/js/app.js"></script>
 </body>
 </html>
