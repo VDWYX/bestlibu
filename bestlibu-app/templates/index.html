@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestlibu — Ruang Riset, Sastra & Gagasan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Bar Transparan Utama -->
+    <header class="glass-bar">
+        <div class="nav-wrap">
+            <div class="brand" onclick="switchMode('umum')">
+                BEST<span>libu</span>
+            </div>
+
+            <!-- 3 Mode Aplikasi -->
+            <div class="mode-switcher">
+                <button class="mode-btn active" data-mode="umum" onclick="switchMode('umum')">UMUM</button>
+                <button class="mode-btn" data-mode="penulis" onclick="switchMode('penulis')">PENULIS</button>
+                <button class="mode-btn" data-mode="admin" onclick="switchMode('admin')">ADMIN</button>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀ MODE TERANG</button>
+                <button class="btn-gold" onclick="openModal('authModal')">MASUK / DAFTAR</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================
+         MODE 1: UMUM (Berita, Riset, Puisi)
+         ===================================== -->
+    <section id="view-umum" class="view-section active">
+        <main class="container">
+            <div class="hero-grid">
+                <div class="sharp-card" style="display:flex; flex-direction:column; justify-content:center;">
+                    <div class="hero-eyebrow">PERPUSTAKAAN UNU YOGYAKARTA × BESTLIBU</div>
+                    <h1 class="editorial-title hero-heading">
+                        We have <em>the best</em><br>
+                        <em>writers</em> in this space
+                    </h1>
+                    <p class="hero-desc">
+                        Ruang membaca riset, gagasan hasil diskusi, berita, humor, puisi, hingga karya ilmiah. Berikan apresiasi berupa <strong>Medali</strong> dan kirimkan ulasan Anda ke meja redaksi.
+                    </p>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button class="btn-gold" onclick="openModal('applyWriterModal')">DAFTAR JADI PENULIS</button>
+                        <button class="btn-outline" onclick="switchMode('penulis')">LIHAT FEED PENULIS</button>
+                    </div>
+                </div>
+
+                <div class="sharp-card">
+                    <div class="hero-eyebrow">SOROTAN VIDEO & DISKUSI</div>
+                    <div class="video-frame-wrap">
+                        <iframe id="heroVideo" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <button class="unmute-overlay" onclick="toggleMuteInfo()">🔇 Klik Ikon Speaker / Buka Video</button>
+                    </div>
+                    <h3 class="editorial-title" style="font-size:1.35rem;">Perdebatan <em>Paling Penting</em> dalam Sejarah Peradaban</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
+                        Video ditampilkan langsung dari YouTube / Instagram tanpa membebani penyimpanan server.
+                    </p>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:20px;">
+                <h2 class="editorial-title" style="font-size:2rem;">Publikasi <em>Terbaru</em></h2>
+                <span style="font-size:0.8rem; color:var(--gold-bright); letter-spacing:0.1em;">URUTKAN: MEDALI TERTINGGI</span>
+            </div>
+
+            <div class="posts-grid" id="publicPostsGrid"></div>
+        </main>
+    </section>
+
+    <!-- =====================================
+         MODE 2: PENULIS (Gaya Instagram + Video)
+         ===================================== -->
+    <section id="view-penulis" class="view-section">
+        <main class="container">
+            <h2 class="editorial-title" style="font-size:2.4rem; margin-bottom:8px;">Studio <em>Penulis</em></h2>
+            <p style="color:var(--text-muted); margin-bottom:28px;">
+                Tulis gagasan, puisi, atau review buku layaknya mengunggah ke Instagram. Sertakan tautan video YouTube/Instagram. Setiap kiriman otomatis masuk antrean verifikasi Admin sebelum tayang di Bestlibu.
+            </p>
+
+            <div class="writer-layout">
+                <!-- Bar Menulis -->
+                <div class="sharp-card">
+                    <h3 class="editorial-title" style="font-size:1.5rem; margin-bottom:16px;">Buat <em>Kiriman Baru</em></h3>
+                    <form id="writerForm" onsubmit="submitWriterPost(event)">
+                        <div class="form-group">
+                            <label>KATEGORI KARYA</label>
+                            <select id="postType">
+                                <option value="RISET & DISKUSI">Riset & Diskusi</option>
+                                <option value="ESAI">Esai</option>
+                                <option value="PUISI">Puisi / Sajak</option>
+                                <option value="NOVEL">Novel / Cerita</option>
+                                <option value="HUMOR">Humor</option>
+                                <option value="REVIEW BUKU">Review Buku (Video)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>JUDUL TULISAN</label>
+                            <input type="text" id="postTitle" placeholder="Contoh: Filosofi Membaca di Era Digital" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ISI TULISAN / CAPTION</label>
+                            <textarea id="postContent" rows="5" placeholder="Tulis riset, cerita, atau gagasanmu di sini..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>LINK VIDEO (OPSIONAL: YOUTUBE / INSTAGRAM)</label>
+                            <input type="url" id="postVideoUrl" placeholder="https://www.youtube.com/watch?v=... atau link Instagram">
+                        </div>
+                        <div class="form-group">
+                            <label>URL GAMBAR SAMPUL (OPSIONAL)</label>
+                            <input type="url" id="postThumb" placeholder="https://images.unsplash.com/...">
+                        </div>
+                        <button type="submit" class="btn-gold" style="width:100%;">KIRIM & MINTA VERIFIKASI ADMIN</button>
+                    </form>
+                </div>
+
+                <!-- Feed Tulisan Penulis -->
+                <div>
+                    <h3 class="editorial-title" style="font-size:1.5rem; margin-bottom:16px;">Feed & <em>Status Publikasi</em></h3>
+                    <div id="writerFeedList" style="display:flex; flex-direction:column; gap:20px;"></div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- =====================================
+         MODE 3: ADMIN (Dashboard Seleksi & Verifikasi)
+         ===================================== -->
+    <section id="view-admin" class="view-section">
+        <main class="container">
+            <h2 class="editorial-title" style="font-size:2.4rem; margin-bottom:8px;">Dashboard <em>Admin Bestlibu</em></h2>
+            <p style="color:var(--text-muted); margin-bottom:28px;">
+                Kendalikan verifikasi tulisan, seleksi kualifikasi pendaftar penulis (Novel/Puisi/Ilmiah), dan pilih komentar Dosen/Artis/Figur untuk ditampilkan di halaman utama.
+            </p>
+
+            <div class="writer-layout">
+                <div class="sharp-card">
+                    <h3 class="editorial-title" style="font-size:1.4rem; margin-bottom:16px;">Antrean Verifikasi <em>Tulisan</em></h3>
+                    <div id="adminPostsQueue" style="display:flex; flex-direction:column; gap:16px;"></div>
+                </div>
+
+                <div class="sharp-card">
+                    <h3 class="editorial-title" style="font-size:1.4rem; margin-bottom:16px;">Seleksi Kualifikasi <em>Penulis Baru</em></h3>
+                    <div id="adminAppsQueue" style="display:flex; flex-direction:column; gap:16px;"></div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Footer Kontak Resmi sesuai Referensi Gambar -->
+    <footer class="contact-banner">
+        <span>📷 @perpustakaanunuyogya</span>
+        <span>📷 @bestlibu</span>
+        <span>📞 +62 877-7725-6230</span>
+        <span>🌐 lib.unu-jogja.ac.id</span>
+    </footer>
+
+    <!-- Modal Login / Lupa Sandi -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="sharp-card modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <h3 class="editorial-title" style="font-size:1.6rem;">Akses <em>Akun Bestlibu</em></h3>
+                <button class="btn-outline" onclick="closeModal('authModal')">✕</button>
+            </div>
+            <div class="form-group">
+                <label>EMAIL</label>
+                <input type="email" id="loginEmail" placeholder="nama@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>KATA SANDI</label>
+                <input type="password" id="loginPass" placeholder="••••••••">
+            </div>
+            <button class="btn-gold" style="width:100%; margin-bottom:10px;" onclick="alert('Login berhasil disimulasikan! Gunakan Supabase/Firebase Auth untuk produksi Google Login.'); closeModal('authModal');">MASUK SEKARANG</button>
+            <button class="btn-outline" style="width:100%; margin-bottom:12px;" onclick="alert('Mekanisme Google OAuth siap dihubungkan via Supabase Auth / Firebase Auth gratis.')">G   Masuk dengan Google</button>
+            <div style="text-align:center;">
+                <a href="#" onclick="alert('Link verifikasi lupa sandi akan dikirim ke email Anda via Supabase Auth / EmailJS.')" style="font-size:0.8rem; color:var(--gold-bright);">Lupa Kata Sandi?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Daftar Jadi Penulis (Verifikasi Google + Kualifikasi) -->
+    <div class="modal-backdrop" id="applyWriterModal">
+        <div class="sharp-card modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <h3 class="editorial-title" style="font-size:1.6rem;">Kualifikasi <em>Penulis</em></h3>
+                <button class="btn-outline" onclick="closeModal('applyWriterModal')">✕</button>
+            </div>
+            <form onsubmit="submitWriterApplication(event)">
+                <div class="form-group">
+                    <label>NAMA LENGKAP</label>
+                    <input type="text" id="appName" required>
+                </div>
+                <div class="form-group">
+                    <label>EMAIL GOOGLE (WAJIB TERVERIFIKASI)</label>
+                    <input type="email" id="appEmail" placeholder="anda@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>FOKUS KARYA</label>
+                    <select id="appCategory">
+                        <option value="Novel & Fiksi">Novel / Fiksi</option>
+                        <option value="Puisi & Sajak">Puisi & Sajak</option>
+                        <option value="Publikasi Ilmiah">Publikasi Ilmiah / Riset</option>
+                        <option value="Esai & Berita">Esai & Berita</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ALASAN & SAMPEL ESAI / KUALIFIKASI</label>
+                    <textarea id="appEssay" rows="4" placeholder="Jelaskan alasan Anda dan lampirkan kutipan karya..." required></textarea>
+                </div>
+                <button type="submit" class="btn-gold" style="width:100%;">KIRIM KUALIFIKASI</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Komentar & Medali Privat -->
+    <div class="modal-backdrop" id="commentModal">
+        <div class="sharp-card modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <h3 class="editorial-title" style="font-size:1.5rem;">Beri <em>Medali</em> & Komentar</h3>
+                <button class="btn-outline" onclick="closeModal('commentModal')">✕</button>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
+                Komentar bersifat privat untuk meja redaksi & penulis. Komentar pilihan dari Dosen, Artis, atau Figur Publik akan ditampilkan di halaman utama.
+            </p>
+            <form onsubmit="submitComment(event)">
+                <input type="hidden" id="commentPostId">
+                <div class="form-group">
+                    <label>NAMA ANDA</label>
+                    <input type="text" id="commentName" required>
+                </div>
+                <div class="form-group">
+                    <label>PERAN / BADGE</label>
+                    <select id="commentBadge">
+                        <option value="UMUM">Pembaca Umum</option>
+                        <option value="DOSEN">Dosen</option>
+                        <option value="ARTIS">Artis</option>
+                        <option value="FIGUR PUBLIK">Figur Publik</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>JUMLAH MEDALI (1 - 5)</label>
+                    <select id="commentMedal">
+                        <option value="5">🏅🏅🏅🏅🏅 (5 Medali)</option>
+                        <option value="4">🏅🏅🏅🏅 (4 Medali)</option>
+                        <option value="3">🏅🏅🏅 (3 Medali)</option>
+                        <option value="2">🏅🏅 (2 Medali)</option>
+                        <option value="1">🏅 (1 Medali)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>KOMENTAR ANDA</label>
+                    <textarea id="commentText" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-gold" style="width:100%;">KIRIM MEDALI & KOMENTAR</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
