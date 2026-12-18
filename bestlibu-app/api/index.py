@@ -1,187 +1,230 @@
 import os
-from datetime import datetime
-from flask import Flask, render_template, jsonify, request
+import time
+from flask import Flask, render_template, request, jsonify
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 app = Flask(
     __name__,
-    template_folder=os.path.join(BASE_DIR, "templates"),
-    static_folder=os.path.join(BASE_DIR, "static"),
+    template_folder="../templates",
+    static_folder="../static"
 )
 
-# Simulasi database in-memory (Untuk produksi permanen di Vercel, hubungkan ke Supabase/PostgreSQL gratis)
-POSTS = [
+# ==================== DATABASE IN-MEMORY (DEMO SERVERLESS) ====================
+# Catatan: Di Vercel serverless, data in-memory bisa ter-reset saat cold start.
+# Untuk produksi permanen gratis, hubungkan ke Supabase / Neon (PostgreSQL gratis).
+
+ARTICLES = [
     {
         "id": 1,
-        "type": "RISET & DISKUSI",
-        "title": "Perdebatan Paling Penting dalam Sejarah Peradaban",
-        "italic_part": "Paling Penting",
-        "author": "Redaksi Bestlibu",
-        "role": "Admin",
-        "date": "18 Des 2026",
-        "excerpt": "Catatan panjang dari diskusi publik mengenai literasi kritis, etika digital, dan masa depan peradaban mahasiswa.",
-        "content": "Dalam setiap era, peradaban selalu diuji oleh cara manusianya mengelola pengetahuan. Diskusi 'Makanya, Mikir!' menyoroti bagaimana berpikir kritis bukan lagi sekadar kemampuan akademik, melainkan kebutuhan bertahan hidup di tengah banjir informasi.",
-        "video_type": "youtube",
-        "video_url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        "thumbnail": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80",
+        "category": "LIPUTAN KHUSUS",
+        "title": "Menelusuri Jejak Mahasiswa Tingkat Akhir yang Hidupnya Lebih Banyak Dihabiskan di Warung Burjo daripada Kampus",
+        "excerpt": "Dari skripsi yang tak kunjung di-ACC hingga utang gorengan yang mulai menumpuk. Sebuah catatan panjang dari sudut jalanan Sleman.",
+        "author": "Raka Pratama",
+        "author_role": "Penulis Terverifikasi",
+        "date": "7 Desember 2026",
+        "read_time": "6 Menit Baca",
+        "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+        "video_url": "",
         "status": "published",
-        "medals": 42,
-        "featured_comments": [
-            {
-                "name": "Dr. Hendra Wijaya",
-                "badge": "DOSEN",
-                "medal": 5,
-                "text": "Pendekatan dialektika yang sangat segar untuk mahasiswa tingkat awal. Wajib dijadikan bahan diskusi kelas."
-            }
-        ],
-        "private_comments": []
+        "medals": 14,
+        "content": [
+            "Pukul dua dini hari di kawasan Jalan Godean, lampu neon warung burjo masih menyala terang. Di pojok ruangan, tiga mahasiswa semester sembilan tampak serius menatap layar laptop yang lebih banyak membuka tab YouTube daripada dokumen Microsoft Word.",
+            "Fenomena ini bukan hal baru. Bagi sebagian mahasiswa perantauan, warung burjo bukan sekadar tempat mengisi perut dengan mi instan dan es teh manis, melainkan ruang pelarian dari tekanan akademik dan kos-kosan yang terasa pengap.",
+            "\"Kalau di kos bawaannya pengin tidur terus. Di sini minimal ada suara wajan beradu sama obrolan orang, jadi ngerasa nggak sendirian berjuang,\" ujar Dimas (23)."
+        ]
     },
     {
         "id": 2,
-        "type": "PUISI",
-        "title": "Catatan Senja di Perpustakaan Gamping",
-        "italic_part": "Senja",
-        "author": "Nadia Kusuma",
-        "role": "Penulis",
-        "date": "16 Des 2026",
-        "excerpt": "Di antara rak-rak kayu dan aroma kertas tua, kami menemukan rumah bagi gagasan yang tak pernah lelah tumbuh.",
-        "content": "Di sudut ruang yang hening,\nlembar-lembar buku berbisik pelan,\nmengajarkan kita arti sabar,\ndan keberanian untuk terus bertanya.",
-        "video_type": "none",
+        "category": "RISET & ILMIAH",
+        "title": "Mitos Kerja Fleksibel di Industri Kreatif: Katanya Bebas Jam Kerja, Tapi Revisi Datang Jam 11 Malam",
+        "excerpt": "Banyak anak muda tergoda embel-embel 'work from anywhere', padahal kenyataannya laptop harus siap dibuka bahkan saat sedang kondangan.",
+        "author": "Siti Nurhaliza",
+        "author_role": "Penulis Terverifikasi",
+        "date": "6 Desember 2026",
+        "read_time": "5 Menit Baca",
+        "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
         "video_url": "",
-        "thumbnail": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80",
         "status": "published",
-        "medals": 28,
-        "featured_comments": [
-            {
-                "name": "Rara Sekar",
-                "badge": "FIGUR PUBLIK",
-                "medal": 5,
-                "text": "Diksi yang sederhana namun sangat mengena."
-            }
-        ],
-        "private_comments": []
+        "medals": 21,
+        "content": [
+          "Istilah 'fleksibel' dalam lowongan kerja industri kreatif sering kali menjadi pedang bermata dua. Di atas kertas, pekerja tidak terikat jam masuk pukul delapan pagi.",
+          "Namun dalam praktiknya, batas antara waktu pribadi dan jam kantor menguap begitu saja."
+        ]
+    },
+    {
+        "id": 3,
+        "category": "SASTRA & PUISI",
+        "title": "Menunggu Bus di Halte Pinggiran Kota: Ujian Kesabaran Paling Nyata Sebelum Sampai di Tempat Kerja",
+        "excerpt": "Infrastruktur transportasi terus dibenahi, tapi warga di wilayah penyangga masih harus bertaruh dengan waktu tunggu yang tak menentu.",
+        "author": "Budi Santoso",
+        "author_role": "Penulis Terverifikasi",
+        "date": "5 Desember 2026",
+        "read_time": "7 Menit Baca",
+        "image": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+        "video_url": "",
+        "status": "published",
+        "medals": 9,
+        "content": [
+            "Setiap pagi pukul enam lewat sepuluh, puluhan pekerja dan pelajar sudah memadati halte kecil di pinggiran kota.",
+            "Beralih ke transportasi publik adalah pilihan rasional, namun keandalan jadwal tetap menjadi kunci utama."
+        ]
     }
 ]
 
-AUTHOR_APPLICATIONS = [
+FEATURED_COMMENTS = [
     {
         "id": 101,
-        "name": "Budi Santoso",
-        "email": "budi.santoso@gmail.com",
-        "category": "Novel & Fiksi",
-        "essay": "Saya ingin menerbitkan antologi cerpen bertema kehidupan perantauan mahasiswa di Yogyakarta.",
-        "status": "pending",
-        "auto_reply": "Terima kasih telah mengirimkan naskah kualifikasi. Mohon ditunggu untuk hasil seleksi dari meja redaksi Bestlibu.",
-        "submitted_at": "18 Des 2026"
+        "article_id": 1,
+        "name": "Dr. Hendra Wijaya",
+        "badge": "Dosen Sosiologi",
+        "medals": 5,
+        "comment": "Tulisan etnografi urban yang tajam. Ruang ketiga seperti warung burjo memang berfungsi sebagai penyangga psikologis mahasiswa.",
+        "featured": True
+    },
+    {
+        "id": 102,
+        "article_id": 2,
+        "name": "Rara Sekar",
+        "badge": "Figur Publik & Penulis",
+        "medals": 5,
+        "comment": "Penting untuk terus menyuarakan batas jam kerja yang manusiawi di ekosistem kreatif kita.",
+        "featured": True
     }
 ]
+
+PENDING_WRITERS = []
+PENDING_ARTICLES = []
 
 @app.route("/")
 def index():
     return render_template("index.html")
 
-@app.route("/api/posts", methods=["GET"])
-def get_posts():
-    status = request.args.get("status", "published")
-    if status == "all":
-        return jsonify(POSTS)
-    return jsonify([p for p in POSTS if p["status"] == status])
+@app.route("/api/data", methods=["GET"])
+def get_all_data():
+    return jsonify({
+        "articles": [a for a in ARTICLES if a["status"] == "published"],
+        "featured_comments": [c for c in FEATURED_COMMENTS if c["featured"]],
+        "all_comments": FEATURED_COMMENTS,
+        "pending_writers": PENDING_WRITERS,
+        "pending_articles": PENDING_ARTICLES
+    })
 
-@app.route("/api/posts", methods=["POST"])
-def create_post():
-    data = request.json
-    new_post = {
-        "id": len(POSTS) + 1,
-        "type": data.get("type", "ESAI").upper(),
-        "title": data.get("title", "Tanpa Judul"),
-        "italic_part": data.get("italic_part", ""),
-        "author": data.get("author", "Penulis Bestlibu"),
-        "role": "Penulis",
-        "date": datetime.now().strftime("%d %b %Y"),
-        "excerpt": data.get("content", "")[:140] + "...",
-        "content": data.get("content", ""),
-        "video_type": data.get("video_type", "none"),
-        "video_url": data.get("video_url", ""),
-        "thumbnail": data.get("thumbnail") or "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1000&q=80",
-        "status": "pending", # Otomatis meminta verifikasi admin
-        "medals": 0,
-        "featured_comments": [],
-        "private_comments": []
+@app.route("/api/apply-writer", methods=["POST"])
+def apply_writer():
+    data = request.json or {}
+    name = data.get("name", "").strip()
+    email = data.get("email", "").strip()
+    category = data.get("category", "ESAI")
+    essay = data.get("essay", "").strip()
+
+    if not name or not email or not essay:
+        return jsonify({"ok": False, "message": "Data kualifikasi belum lengkap."}), 400
+
+    entry = {
+        "id": int(time.time() * 1000),
+        "name": name,
+        "email": email,
+        "category": category,
+        "essay": essay,
+        "status": "Menunggu Kualifikasi"
     }
-    POSTS.insert(0, new_post)
-    return jsonify({"message": "Tulisan berhasil dikirim dan menunggu verifikasi admin Bestlibu.", "post": new_post}), 201
+    PENDING_WRITERS.append(entry)
 
-@app.route("/api/posts/<int:post_id>/verify", methods=["POST"])
-def verify_post(post_id):
-    data = request.json
-    action = data.get("action", "approve")
-    for p in POSTS:
-        if p["id"] == post_id:
-            p["status"] = "published" if action == "approve" else "rejected"
-            return jsonify({"message": f"Status tulisan diperbarui menjadi {p['status']}.", "post": p})
-    return jsonify({"error": "Tulisan tidak ditemukan"}), 404
+    # Auto-reply admin otomatis
+    auto_reply = (
+        f"Terima kasih {name}. Akun Admin Bestlibu telah menerima pengajuan '{category}' Anda. "
+        "Mohon ditunggu untuk hasil kualifikasinya. Jika cocok, sistem akan otomatis mengirimkan "
+        "verifikasi akun penulis ke email Google Anda."
+    )
+    return jsonify({"ok": True, "auto_reply": auto_reply, "entry": entry})
 
-@app.route("/api/posts/<int:post_id>/comment", methods=["POST"])
-def add_comment(post_id):
-    data = request.json
-    for p in POSTS:
-        if p["id"] == post_id:
-            medal = int(data.get("medal", 5))
-            p["medals"] += medal
-            comment = {
-                "name": data.get("name", "Pembaca Umum"),
-                "badge": data.get("badge", "UMUM"), # UMUM, DOSEN, ARTIS, FIGUR PUBLIK
-                "medal": medal,
-                "text": data.get("text", ""),
-                "visible": False # Default tidak tampil di web utama kecuali dipilih Admin
-            }
-            p["private_comments"].append(comment)
-            return jsonify({"message": "Komentar & medali terkirim ke redaksi (privat).", "comment": comment})
-    return jsonify({"error": "Tulisan tidak ditemukan"}), 404
+@app.route("/api/submit-article", methods=["POST"])
+def submit_article():
+    data = request.json or {}
+    title = data.get("title", "").strip()
+    category = data.get("category", "ESAI")
+    excerpt = data.get("excerpt", "").strip()
+    content_text = data.get("content", "").strip()
+    video_url = data.get("video_url", "").strip()
+    author = data.get("author", "Penulis Bestlibu")
+    image = data.get("image", "").strip() or "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80"
 
-@app.route("/api/posts/<int:post_id>/promote-comment", methods=["POST"])
-def promote_comment(post_id):
-    data = request.json
-    idx = data.get("index", 0)
-    for p in POSTS:
-        if p["id"] == post_id and idx < len(p["private_comments"]):
-            c = p["private_comments"].pop(idx)
-            c["visible"] = True
-            p["featured_comments"].append(c)
-            return jsonify({"message": "Komentar pilihan (Dosen/Artis/Figur) berhasil ditampilkan di web utama."})
-    return jsonify({"error": "Gagal menampilkan komentar"}), 400
+    if not title or not content_text:
+        return jsonify({"ok": False, "message": "Judul dan isi tulisan wajib diisi."}), 400
 
-@app.route("/api/applications", methods=["GET", "POST"])
-def handle_applications():
-    if request.method == "GET":
-        return jsonify(AUTHOR_APPLICATIONS)
-    data = request.json
-    app_data = {
-        "id": len(AUTHOR_APPLICATIONS) + 101,
-        "name": data.get("name", ""),
-        "email": data.get("email", ""),
-        "category": data.get("category", "Esai"),
-        "essay": data.get("essay", ""),
+    new_art = {
+        "id": int(time.time() * 1000),
+        "category": category,
+        "title": title,
+        "excerpt": excerpt or content_text[:130] + "...",
+        "author": author,
+        "author_role": "Penulis Terverifikasi",
+        "date": "Hari Ini",
+        "read_time": f"{max(2, len(content_text.split()) // 120)} Menit Baca",
+        "image": image,
+        "video_url": video_url,
         "status": "pending",
-        "auto_reply": "Mohon ditunggu untuk hasil kualifikasi Anda. Jika sesuai standar Bestlibu, akun penulis akan langsung diaktifkan otomatis.",
-        "submitted_at": datetime.now().strftime("%d %b %Y")
+        "medals": 0,
+        "content": [p.strip() for p in content_text.split("\n") if p.strip()]
     }
-    AUTHOR_APPLICATIONS.insert(0, app_data)
-    return jsonify({"message": app_data["auto_reply"], "application": app_data}), 201
+    PENDING_ARTICLES.append(new_art)
+    return jsonify({
+        "ok": True,
+        "message": "Karya terkirim! Menunggu verifikasi Admin sebelum tayang otomatis di Bestlibu.",
+        "article": new_art
+    })
 
-@app.route("/api/applications/<int:app_id>/decision", methods=["POST"])
-def decide_application(app_id):
-    data = request.json
-    decision = data.get("decision", "approved")
-    for a in AUTHOR_APPLICATIONS:
-        if a["id"] == app_id:
-            a["status"] = decision
-            if decision == "approved":
-                a["auto_reply"] = "Selamat! Kualifikasi Anda lolos seleksi. Verifikasi akun penulis telah dikirim otomatis ke email Google Anda."
-            else:
-                a["auto_reply"] = "Terima kasih telah mendaftar. Naskah belum memenuhi kualifikasi edisi ini."
-            return jsonify({"message": a["auto_reply"], "application": a})
-    return jsonify({"error": "Pendaftaran tidak ditemukan"}), 404
+@app.route("/api/comment", methods=["POST"])
+def post_comment():
+    data = request.json or {}
+    comment_obj = {
+        "id": int(time.time() * 1000),
+        "article_id": data.get("article_id"),
+        "name": data.get("name", "Pembaca Umum"),
+        "badge": data.get("badge", "Pembaca Umum"),
+        "medals": int(data.get("medals", 5)),
+        "comment": data.get("comment", "").strip(),
+        "featured": data.get("badge", "") in ["Dosen", "Artis", "Figur Publik", "Dosen Sosiologi"]
+    }
+    if not comment_obj["comment"]:
+        return jsonify({"ok": False, "message": "Komentar tidak boleh kosong."}), 400
+
+    FEATURED_COMMENTS.append(comment_obj)
+    for a in ARTICLES:
+        if a["id"] == comment_obj["article_id"]:
+            a["medals"] += comment_obj["medals"]
+            break
+
+    return jsonify({
+        "ok": True,
+        "message": "Komentar & medali terkirim! (Komentar umum disimpan privat; komentar Dosen/Artis/Figur tampil di halaman utama).",
+        "comment": comment_obj
+    })
+
+@app.route("/api/admin/approve-writer/<int:writer_id>", methods=["POST"])
+def approve_writer(writer_id):
+    global PENDING_WRITERS
+    target = next((w for w in PENDING_WRITERS if w["id"] == writer_id), None)
+    if not target:
+        return jsonify({"ok": False}), 404
+    PENDING_WRITERS = [w for w in PENDING_WRITERS if w["id"] != writer_id]
+    return jsonify({
+        "ok": True,
+        "message": f"Kualifikasi diterima! Verifikasi akun penulis otomatis dikirim ke {target['email']}."
+    })
+
+@app.route("/api/admin/approve-article/<int:article_id>", methods=["POST"])
+def approve_article(article_id):
+    global PENDING_ARTICLES
+    target = next((a for a in PENDING_ARTICLES if a["id"] == article_id), None)
+    if not target:
+        return jsonify({"ok": False}), 404
+    target["status"] = "published"
+    ARTICLES.insert(0, target)
+    PENDING_ARTICLES = [a for a in PENDING_ARTICLES if a["id"] != article_id]
+    return jsonify({
+        "ok": True,
+        "message": f"Tulisan '{target['title']}' terverifikasi & langsung terbit di Bestlibu!"
+    })
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
