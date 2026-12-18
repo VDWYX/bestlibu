@@ -1,89 +1,88 @@
-/* ==================== TEMA GELAP & TERANG ==================== */
-:root {
-  --bg-page: #09090b;
-  --bg-surface: #111114;
-  --bg-elevated: #17171b;
-  --text-main: #f4f4f5;
-  --text-muted: #9a9a9e;
-  --border-color: rgba(212, 175, 55, 0.22);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --gold: #d4af37;
-  --gold-soft: #facc15;
-  --nav-bg: rgba(10, 10, 12, 0.58);
-}
-
-html.light {
-  --bg-page: #f7f5f0;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f1ede2;
-  --text-main: #18181b;
-  --text-muted: #52525b;
-  --border-color: rgba(161, 122, 18, 0.35);
-  --border-subtle: rgba(0, 0, 0, 0.1);
-  --gold: #9a7414;
-  --gold-soft: #b8860b;
-  --nav-bg: rgba(255, 252, 245, 0.72);
-}
-
 body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: #09090b;
+  color: #f4f4f5;
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Pinggiran tajam mutlak (tidak ada yang melengkung) */
-*,
-*::before,
-*::after {
-  border-radius: 0px !important;
-}
-
-/* Glass Premium Transparent Top Bar */
+/* Glass Premium Top Bar */
 .glass-nav {
-  background: var(--nav-bg);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  background: rgba(10, 10, 12, 0.62);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
+/* Soft ambient gold glow */
 .hero-ambient {
-  background: radial-gradient(ellipse 65% 50% at 50% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 75%);
+  background: radial-gradient(ellipse 65% 50% at 50% 18%, rgba(212, 175, 55, 0.12) 0%, rgba(9, 9, 11, 0) 75%);
 }
 
-html.light .hero-ambient {
-  background: radial-gradient(ellipse 65% 50% at 50% 18%, rgba(161, 122, 18, 0.16) 0%, transparent 75%);
-}
-
-.surface-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+/* Card lancip dengan lengkung sedikit (6px) */
+.sharp-soft {
+  border-radius: 6px;
 }
 
 .featured-glow-card {
   background:
-    radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.16) 0%, rgba(120, 95, 25, 0.05) 45%, var(--bg-surface) 80%),
-    var(--bg-surface);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 22px 50px -15px rgba(212, 175, 55, 0.14);
+    radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.15) 0%, rgba(120, 95, 25, 0.06) 45%, rgba(17, 17, 20, 0.96) 80%),
+    #111114;
+  border-color: rgba(212, 175, 55, 0.32);
+  box-shadow: 0 22px 50px -15px rgba(212, 175, 55, 0.12);
 }
 
 .side-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: #111114;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Gradien emas pada tombol utama */
-.gold-gradient-btn {
-  background: linear-gradient(135deg, #d4af37 0%, #a17a12 100%);
-  color: #09090b;
-  font-weight: 600;
+/* ==================== PAPAN MEMORABILIA (PROGRAM & KEGIATAN) ==================== */
+.memo-board {
+  position: relative;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(252, 224, 155, 0.22) 0%, rgba(212, 175, 55, 0.05) 35%, rgba(18, 17, 15, 0.96) 72%),
+    linear-gradient(135deg, #1b1916 0%, #12110f 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  overflow: hidden;
 }
 
-.gold-gradient-btn:hover {
-  background: linear-gradient(135deg, #e5c14d 0%, #b8860b 100%);
+.memo-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.polaroid-card {
+  background: #eae3d2;
+  color: #1c1917;
+  padding: 10px 10px 26px 10px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  position: relative;
+}
+
+.polaroid-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #facc15 0%, #8c6d1f 75%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+  z-index: 5;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) scale(1.04) !important;
+  box-shadow: 0 24px 44px rgba(212, 175, 55, 0.22);
+  z-index: 20;
 }
 
 /* Rak / Tumpukan Buku ala Shelf Hero */
@@ -99,19 +98,10 @@ html.light .hero-ambient {
 }
 .book-spine.active {
   transform: translateY(-16px) rotate(-1.5deg);
-  border-color: var(--gold);
+  border-color: rgba(212, 175, 55, 0.85);
   box-shadow: 0 18px 36px -8px rgba(212, 175, 55, 0.28);
 }
 
-/* Animasi carousel berganti pelan */
-@keyframes slowFadeIn {
-  0% { opacity: 0.2; transform: translateY(6px) scale(0.985); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.carousel-animate {
-  animation: slowFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
+/* Hide scrollbar */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
