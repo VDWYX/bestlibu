@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BESTI.ID — Liputan Besti & Rak Diskusi Buku</title>
+  <title>Bestlibu — Jurnalisme Naratif, Ilmiah & Sastra</title>
 
   <!-- Google Fonts: Inter & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,8 +28,6 @@
             obsidian: '#09090b',
             charcoal: '#111114',
             gold: '#d4af37',
-            'gold-bright': '#facc15',
-            muted: '#9a9a9e',
           },
         },
       },
@@ -38,245 +36,256 @@
 
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
-<body class="bg-obsidian text-[#F4F4F5] antialiased selection:bg-[#d4af37]/30 selection:text-white">
+<body class="antialiased selection:bg-[#d4af37]/30">
 
-  <!-- ==================== PREMIUM BLUR TRANSPARENT BAR ==================== -->
-  <header id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
-      <a href="#home" onclick="filterCategory('SEMUA')" class="text-2xl tracking-tight flex items-baseline select-none group">
-        <span class="font-serif italic text-[30px] leading-none text-white group-hover:text-[#d4af37] transition-colors">besti</span><span class="font-sans font-semibold text-[16px] text-[#d4af37]">.id</span>
+  <!-- ==================== BAR ATAS TRANSPARAN BLUR PREMIUM ==================== -->
+  <header id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="#home" onclick="switchMode('umum'); filterCategory('SEMUA')" class="text-2xl tracking-tight flex items-baseline select-none group">
+        <span class="font-serif italic text-[32px] leading-none group-hover:text-[#d4af37] transition-colors">Bestlibu</span><span class="font-sans font-bold text-[12px] ml-1 text-[#d4af37] uppercase tracking-widest">.id</span>
       </a>
 
-      <nav id="desktopNav" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.08] sharp-soft px-1.5 py-1">
-        <button data-cat="SEMUA" onclick="filterCategory('SEMUA')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-white bg-white/[0.1] border border-white/[0.1] transition-colors">Liputan</button>
-        <button data-cat="ESAI" onclick="filterCategory('ESAI')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Esai</button>
-        <button data-cat="REPORTASE" onclick="filterCategory('REPORTASE')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Reportase</button>
-        <button data-cat="GAYA HIDUP" onclick="filterCategory('GAYA HIDUP')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Gaya Hidup</button>
-        <button data-cat="KULTUR" onclick="filterCategory('KULTUR')" class="nav-pill sharp-soft px-4 py-1.5 text-xs font-medium text-[#9a9a9e] hover:text-white transition-colors">Kultur</button>
-        <a href="#rak-buku" class="sharp-soft px-4 py-1.5 text-xs font-medium text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">Rak Buku</a>
+      <!-- Switcher 3 Mode + Rak Buku -->
+      <nav class="hidden lg:flex items-center gap-1 border border-[var(--border-subtle)] px-1.5 py-1 bg-black/20">
+        <button data-mode="umum" onclick="switchMode('umum')" class="mode-btn px-4 py-1.5 text-xs font-semibold bg-[#d4af37] text-[#09090b] transition-colors">Umum</button>
+        <button data-mode="penulis" onclick="switchMode('penulis')" class="mode-btn px-4 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Mode Penulis</button>
+        <button data-mode="admin" onclick="switchMode('admin')" class="mode-btn px-4 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">Dashboard Admin</button>
+        <a href="#rak-buku" class="px-4 py-1.5 text-xs font-medium text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">Rak Buku</a>
       </nav>
 
-      <div class="hidden md:flex items-center gap-3">
-        <div class="relative flex items-center">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Cari liputan..."
-            class="sharp-soft w-40 focus:w-52 transition-all bg-white/[0.04] border border-white/[0.1] focus:border-[#d4af37]/60 py-1.5 pl-3.5 pr-8 text-xs text-white placeholder-[#71717a] outline-none"
-          />
-          <svg class="w-3.5 h-3.5 text-[#9a9a9e] absolute right-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-          </svg>
-        </div>
-        <button id="authNavBtn" onclick="openAuthModal()" class="sharp-soft text-xs font-semibold text-[#09090b] bg-[#d4af37] hover:bg-[#e5c14d] px-4 py-2 transition-colors">
+      <!-- Kanan: Search, Toggle Tema Gelap/Terang, Login -->
+      <div class="flex items-center gap-2.5">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Cari riset / tulisan..."
+          class="hidden sm:block w-36 focus:w-48 transition-all bg-transparent border border-[var(--border-subtle)] focus:border-[#d4af37] py-1.5 px-3 text-xs outline-none"
+        />
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang" class="px-3 py-1.5 border border-[var(--border-color)] text-xs font-medium hover:bg-[#d4af37]/15 transition-colors">
+          ☀/☾
+        </button>
+        <button id="authNavBtn" onclick="openAuthModal('umum')" class="gold-gradient-btn text-xs px-4 py-2 transition-colors">
           Masuk
         </button>
-      </div>
-
-      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden sharp-soft p-2 border border-white/15 text-white hover:bg-white/5">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-
-    <div id="mobileMenu" class="md:hidden hidden bg-[#0d0d10]/95 backdrop-blur-xl border-b border-white/[0.08] px-6 py-4 space-y-2">
-      <button onclick="filterCategory('SEMUA'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-white font-medium">Liputan</button>
-      <button onclick="filterCategory('ESAI'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Esai</button>
-      <button onclick="filterCategory('REPORTASE'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Reportase</button>
-      <button onclick="filterCategory('GAYA HIDUP'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Gaya Hidup</button>
-      <button onclick="filterCategory('KULTUR'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm text-[#9a9a9e]">Kultur</button>
-      <a href="#rak-buku" onclick="toggleMobileMenu()" class="block py-2 text-sm text-[#d4af37] font-medium">Rak Diskusi Buku</a>
-      <div class="pt-3 border-t border-white/[0.08]">
-        <button onclick="openAuthModal(); toggleMobileMenu()" class="sharp-soft w-full py-2.5 text-xs font-semibold text-[#09090b] bg-[#d4af37]">Masuk / Pilih Mode</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO & AUTO-SLIDE CAROUSEL ==================== -->
-  <section id="home" class="relative pt-32 sm:pt-36 pb-14 hero-ambient overflow-hidden">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8">
-      <div class="flex justify-center mb-6">
-        <span class="sharp-soft inline-flex items-center px-3.5 py-1 text-[11px] font-medium tracking-wider uppercase text-[#d4af37] bg-[#d4af37]/[0.08] border border-[#d4af37]/30">
-          Rubrik Utama • Liputan Besti
-        </span>
-      </div>
-
-      <div class="max-w-4xl mx-auto text-center">
-        <h1 class="text-4xl sm:text-6xl md:text-[66px] font-normal tracking-[-0.025em] leading-[1.08]">
-          Jurnalisme <span class="font-serif italic text-[#d4af37]">naratif</span>,
-          <br />
-          <span class="font-serif italic text-[#e4e4e7]">ilmiah</span> & <span class="font-serif italic text-[#d4af37]">sastra</span>
-        </h1>
-        <p class="mt-5 text-sm sm:text-[15px] text-[#9a9a9e] max-w-lg mx-auto leading-relaxed">
-          Laporan mendalam, esai kritis, serta arsip obrolan buku yang merawat akal sehat dari sudut-sudut kota.
-        </p>
-
-        <div id="userStatusBadge" class="mt-5 hidden justify-center">
-          <span class="sharp-soft inline-flex items-center gap-2 px-4 py-1.5 bg-white/[0.04] border border-white/[0.12] text-xs text-[#d4d4d8]">
-            <span id="statusDot" class="w-2 h-2 rounded-full bg-green-400"></span>
-            <span id="statusText"></span>
+  <!-- ==================== MODE 1: UMUM (HALAMAN AWAL) ==================== -->
+  <main id="view-umum">
+    <!-- Hero & Auto-Slide Carousel -->
+    <section id="home" class="relative pt-32 sm:pt-36 pb-14 hero-ambient overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex justify-center mb-5">
+          <span class="inline-flex items-center px-3.5 py-1 text-[11px] font-medium tracking-wider uppercase text-[#d4af37] bg-[#d4af37]/10 border border-[#d4af37]/30">
+            Rubrik Utama • Liputan Bestlibu
           </span>
         </div>
+
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl sm:text-6xl md:text-[66px] font-normal tracking-[-0.025em] leading-[1.08]">
+            Jurnalisme <span class="font-serif italic text-[#d4af37]">naratif</span>,
+            <br />
+            <span class="font-serif italic">ilmiah</span> & <span class="font-serif italic text-[#d4af37]">sastra</span>
+          </h1>
+          <p class="mt-5 text-sm sm:text-[15px] text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
+            Baca riset, berita, humor, puisi, dan cerita dari hasil diskusi. Daftar sebagai penulis melalui verifikasi kualifikasi Google.
+          </p>
+
+          <div id="userStatusBadge" class="mt-5 hidden justify-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 border border-[var(--border-color)] text-xs bg-[#d4af37]/10">
+              <span id="statusDot" class="w-2 h-2 bg-green-400"></span>
+              <span id="statusText"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 3-Card Auto-Slide Carousel -->
+        <div class="relative mt-14">
+          <button id="prevBtn" aria-label="Sebelumnya" class="absolute left-0 sm:left-2 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-center justify-center">
+            ‹
+          </button>
+          <button id="nextBtn" aria-label="Berikutnya" class="absolute right-0 sm:right-2 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-center justify-center">
+            ›
+          </button>
+          <div id="headlineCarousel" class="relative grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto px-2 sm:px-8 items-stretch"></div>
+        </div>
+        <div id="carouselDots" class="flex justify-center items-center gap-2 mt-7"></div>
       </div>
+    </section>
 
-      <!-- 3-Card Auto-Slide Carousel -->
-      <div class="relative mt-14">
-        <button id="prevBtn" aria-label="Sebelumnya" class="sharp-soft absolute left-0 sm:left-2 lg:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-[#141418]/90 border border-white/15 text-white hover:border-[#d4af37]/60 flex items-center justify-center transition-all backdrop-blur-md">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-
-        <button id="nextBtn" aria-label="Berikutnya" class="sharp-soft absolute right-0 sm:right-2 lg:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 bg-[#141418]/90 border border-white/15 text-white hover:border-[#d4af37]/60 flex items-center justify-center transition-all backdrop-blur-md">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-        </button>
-
-        <div id="headlineCarousel" class="relative grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto px-2 sm:px-8 items-stretch"></div>
+    <!-- Daftar Berita & Tulisan -->
+    <section id="liputan" class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-[var(--border-subtle)]">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Arsip Editorial</span>
+          <h2 class="text-3xl sm:text-4xl font-normal mt-1">
+            Liputan <span id="activeCategoryLabel" class="font-serif italic">Terbaru</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-cat="SEMUA" onclick="filterCategory('SEMUA')" class="cat-pill px-3 py-1 text-[11px] border border-[#d4af37] text-[#d4af37]">Semua</button>
+          <button data-cat="RISET & ILMIAH" onclick="filterCategory('RISET & ILMIAH')" class="cat-pill px-3 py-1 text-[11px] border border-[var(--border-subtle)]">Riset</button>
+          <button data-cat="SASTRA & PUISI" onclick="filterCategory('SASTRA & PUISI')" class="cat-pill px-3 py-1 text-[11px] border border-[var(--border-subtle)]">Sastra</button>
+          <button data-cat="HUMOR & ESAI" onclick="filterCategory('HUMOR & ESAI')" class="cat-pill px-3 py-1 text-[11px] border border-[var(--border-subtle)]">Humor</button>
+        </div>
       </div>
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
 
-      <div id="carouselDots" class="flex justify-center items-center gap-2 mt-7"></div>
+    <!-- Komentar Terpilih (Dosen / Artis / Figur Publik) -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 py-10 border-t border-[var(--border-subtle)]">
+      <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Apresiasi Terkurasi</span>
+      <h2 class="text-2xl sm:text-3xl font-normal mt-1 mb-6">
+        Sorotan <span class="font-serif italic text-[#d4af37]">Dosen, Artis & Figur</span>
+      </h2>
+      <div id="featuredCommentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Rak / Tumpukan Buku Interaktif -->
+    <section id="rak-buku" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t border-[var(--border-subtle)]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Arsip Obrolan & Literatur</span>
+          <h2 class="text-3xl sm:text-5xl font-normal mt-1">
+            Rak <span class="font-serif italic text-[#d4af37]">Diskusi Buku</span>
+          </h2>
+        </div>
+        <p class="text-xs text-[var(--text-muted)] max-w-sm">
+          Pilih punggung buku di rak untuk membaca jenis buku beserta argumen dari hasil obrolan.
+        </p>
+      </div>
+      <div class="surface-card p-6 sm:p-8">
+        <div id="bookShelf" class="flex items-end gap-3 overflow-x-auto no-scrollbar pb-4 pt-6 border-b border-[var(--border-color)]"></div>
+        <div id="bookDetailPanel" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODE 2: PENULIS (INSTAGRAM-STYLE FEED & COMPOSER) ==================== -->
+  <section id="view-penulis" class="hidden max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-16">
+    <div class="border-b border-[var(--border-color)] pb-5 mb-8">
+      <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Ruang Kreatif</span>
+      <h2 class="text-3xl sm:text-4xl font-normal mt-1">Studio <span class="font-serif italic text-[#d4af37]">Penulis</span></h2>
+      <p class="text-xs text-[var(--text-muted)] mt-1">Tulis karya ala feed Instagram. Sertakan link video YouTube/Instagram (diputar otomatis tanpa suara, web tidak menyimpan file video). Saat dikirim, sistem meminta verifikasi Admin.</p>
     </div>
+
+    <form id="writerPostForm" onsubmit="submitArticle(event)" class="surface-card p-6 sm:p-8 space-y-4 mb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input id="postTitle" type="text" required placeholder="Judul tulisan / riset / puisi..." class="w-full bg-transparent border border-[var(--border-subtle)] focus:border-[#d4af37] px-3.5 py-2.5 text-sm outline-none" />
+        <select id="postCategory" class="w-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] focus:border-[#d4af37] px-3.5 py-2.5 text-sm outline-none">
+          <option value="LIPUTAN KHUSUS">Liputan Khusus</option>
+          <option value="RISET & ILMIAH">Riset & Ilmiah</option>
+          <option value="SASTRA & PUISI">Sastra & Puisi</option>
+          <option value="HUMOR & ESAI">Humor & Esai</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input id="postVideoUrl" type="url" placeholder="Link Video YouTube / Instagram (Opsional)" class="w-full bg-transparent border border-[var(--border-subtle)] focus:border-[#d4af37] px-3.5 py-2.5 text-xs outline-none" />
+        <input id="postImageUrl" type="url" placeholder="Link Cover Gambar (Opsional)" class="w-full bg-transparent border border-[var(--border-subtle)] focus:border-[#d4af37] px-3.5 py-2.5 text-xs outline-none" />
+      </div>
+      <textarea id="postContent" rows="5" required placeholder="Tulis isi artikel, esai, novel, atau puisi di sini..." class="w-full bg-transparent border border-[var(--border-subtle)] focus:border-[#d4af37] px-3.5 py-2.5 text-sm outline-none resize-y"></textarea>
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-[11px] text-[#d4af37]">Status: Otomatis masuk antrean verifikasi Admin</span>
+        <button type="submit" class="gold-gradient-btn px-6 py-2.5 text-xs uppercase tracking-wider">Kirim & Minta Verifikasi</button>
+      </div>
+    </form>
+
+    <h3 class="text-xl font-normal mb-4">Karya <span class="font-serif italic">Terpublikasi</span></h3>
+    <div id="writerFeed" class="space-y-4"></div>
   </section>
 
-  <!-- ==================== DAFTAR LIPUTAN TERBARU ==================== -->
-  <section id="liputan" class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-white/[0.08]">
-      <div>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Arsip Editorial</span>
-        <h2 class="text-3xl sm:text-4xl font-normal tracking-[-0.02em] mt-1">
-          Liputan <span id="activeCategoryLabel" class="font-serif italic text-[#d4d4d8]">Terbaru</span>
-        </h2>
-      </div>
-      <p id="articleCount" class="text-xs text-[#9a9a9e]"></p>
+  <!-- ==================== MODE 3: ADMIN DASHBOARD ==================== -->
+  <section id="view-admin" class="hidden max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-16">
+    <div class="border-b border-[var(--border-color)] pb-5 mb-8">
+      <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Kendali Penuh</span>
+      <h2 class="text-3xl sm:text-4xl font-normal mt-1">Dashboard <span class="font-serif italic text-[#d4af37]">Admin Bestlibu</span></h2>
     </div>
 
-    <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- ==================== RAK / TUMPUKAN BUKU DISKUSI ==================== -->
-  <section id="rak-buku" class="relative max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t border-white/[0.08]">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-      <div>
-        <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">Arsip Obrolan & Literatur</span>
-        <h2 class="text-3xl sm:text-5xl font-normal tracking-[-0.02em] mt-1">
-          Rak <span class="font-serif italic text-[#d4af37]">Diskusi Buku</span>
-        </h2>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="surface-card p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#d4af37] mb-4">Antrean Kualifikasi Penulis Baru</h3>
+        <div id="adminPendingWriters" class="space-y-3 text-xs text-[var(--text-muted)]">Belum ada pengajuan penulis baru.</div>
       </div>
-      <p class="text-xs text-[#9a9a9e] max-w-sm">
-        Pilih salah satu punggung buku di rak untuk membaca jenis buku beserta deskripsi argumen dari hasil obrolan.
-      </p>
-    </div>
 
-    <div class="sharp-soft bg-[#0e0e11] border border-white/[0.08] p-6 sm:p-8">
-      <div id="bookShelf" class="flex items-end gap-3 overflow-x-auto no-scrollbar pb-4 pt-6 border-b border-[#d4af37]/25"></div>
-      <div id="bookDetailPanel" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"></div>
+      <div class="surface-card p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#d4af37] mb-4">Antrean Verifikasi Karya / Upload</h3>
+        <div id="adminPendingArticles" class="space-y-3 text-xs text-[var(--text-muted)]">Belum ada karya menunggu verifikasi.</div>
+      </div>
     </div>
   </section>
 
   <!-- ==================== BENTO FOOTER ==================== -->
   <footer class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-14">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-8 sharp-soft bg-[#111114] border border-white/[0.08] p-8 flex flex-col justify-between min-h-[190px]">
+      <div class="lg:col-span-8 surface-card p-8 flex flex-col justify-between min-h-[160px]">
         <div>
-          <a href="#home" class="text-2xl tracking-tight inline-flex items-baseline">
-            <span class="font-serif italic text-[30px] leading-none text-white">besti</span><span class="font-sans font-semibold text-[16px] text-[#d4af37]">.id</span>
-          </a>
-          <p class="mt-3 text-xs sm:text-sm text-[#9a9a9e] max-w-sm leading-relaxed">
-            Media alternatif yang merawat akal sehat dengan humor, empati, dan diskusi buku dari sudut-sudut kota.
-          </p>
+          <span class="font-serif italic text-[30px] leading-none">Bestlibu</span>
+          <p class="mt-2 text-xs text-[var(--text-muted)] max-w-md">Jurnalisme naratif, ilmiah & sastra. Ruang baca, humor, riset, dan arsip diskusi buku.</p>
         </div>
-
-        <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p class="text-[11px] text-[#71717a]">© 2026 BESTI.ID — Hak Cipta Dilindungi.</p>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterCategory('SEMUA')" class="sharp-soft px-3 py-1 text-[11px] text-[#a1a1aa] hover:text-white bg-white/[0.03] border border-white/[0.08]">Liputan</button>
-            <button onclick="filterCategory('ESAI')" class="sharp-soft px-3 py-1 text-[11px] text-[#a1a1aa] hover:text-white bg-white/[0.03] border border-white/[0.08]">Esai</button>
-            <a href="#rak-buku" class="sharp-soft px-3 py-1 text-[11px] text-[#a1a1aa] hover:text-white bg-white/[0.03] border border-white/[0.08]">Rak Buku</a>
-            <button onclick="openAuthModal('penulis')" class="sharp-soft px-3 py-1 text-[11px] text-[#d4af37] bg-[#d4af37]/10 border border-[#d4af37]/30">Daftar Penulis</button>
-          </div>
-        </div>
+        <p class="mt-6 text-[11px] text-[var(--text-muted)]">© 2026 Bestlibu — Hak Cipta Dilindungi.</p>
       </div>
-
-      <div class="lg:col-span-4 sharp-soft bg-[#111114] border border-white/[0.08] p-8 flex flex-col justify-between min-h-[190px]">
+      <div class="lg:col-span-4 surface-card p-8 flex flex-col justify-between min-h-[160px]">
         <div>
-          <h3 class="text-sm font-medium text-white mb-2">Kirim Tulisan ke Redaksi</h3>
-          <p class="text-xs text-[#9a9a9e] leading-relaxed">
-            Punya catatan diskusi buku atau hasil riset? Ajukan akun penulis untuk diverifikasi.
-          </p>
+          <h3 class="text-sm font-medium mb-1">Ingin Menjadi Penulis?</h3>
+          <p class="text-xs text-[var(--text-muted)]">Kirim alasan & esai kualifikasi menggunakan akun Google.</p>
         </div>
-        <button onclick="openAuthModal('penulis')" class="sharp-soft mt-6 w-full py-2.5 bg-[#d4af37] text-[#09090b] text-xs font-semibold hover:bg-[#e5c14d] transition-colors">
-          Ajukan Akun Penulis →
-        </button>
+        <button onclick="openAuthModal('penulis')" class="gold-gradient-btn mt-5 w-full py-2.5 text-xs uppercase tracking-wider">Daftar Penulis →</button>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL LOGIN (UMUM vs PENULIS) ==================== -->
+  <!-- ==================== MODAL LOGIN / DAFTAR / LUPA SANDI ==================== -->
   <div id="authModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="sharp-soft relative w-full max-w-md bg-[#111114] border border-white/10 p-7 shadow-2xl">
-      <button onclick="closeAuthModal()" aria-label="Tutup" class="sharp-soft absolute top-5 right-5 w-8 h-8 bg-white/5 hover:bg-white/15 text-[#a1a1aa] hover:text-white flex items-center justify-center">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
+    <div class="relative w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-color)] p-7">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 border border-[var(--border-subtle)] flex items-center justify-center">✕</button>
+      <h3 class="text-2xl font-normal">Masuk <span class="font-serif italic text-[#d4af37]">Bestlibu</span></h3>
 
-      <h3 class="text-2xl font-normal text-white">Masuk ke <span class="font-serif italic text-[#d4af37]">besti.id</span></h3>
-      <p class="mt-1 text-xs text-[#9a9a9e]">Pilih peran Anda untuk melanjutkan.</p>
-
-      <div class="sharp-soft mt-5 grid grid-cols-2 p-1 bg-white/[0.04] border border-white/[0.08]">
-        <button id="tabUmum" onclick="switchAuthTab('umum')" class="sharp-soft py-2 text-xs font-semibold bg-[#d4af37] text-[#09090b]">
-          Pembaca Umum
-        </button>
-        <button id="tabPenulis" onclick="switchAuthTab('penulis')" class="sharp-soft py-2 text-xs font-semibold text-[#9a9a9e] hover:text-white">
-          Penulis (Verifikasi)
-        </button>
+      <div class="mt-4 grid grid-cols-3 border border-[var(--border-subtle)]">
+        <button id="tabUmum" onclick="switchAuthTab('umum')" class="py-2 text-[11px] font-semibold bg-[#d4af37] text-[#09090b]">Umum</button>
+        <button id="tabPenulis" onclick="switchAuthTab('penulis')" class="py-2 text-[11px] font-semibold text-[var(--text-muted)]">Penulis</button>
+        <button id="tabLupa" onclick="switchAuthTab('lupa')" class="py-2 text-[11px] font-semibold text-[var(--text-muted)]">Lupa Sandi</button>
       </div>
 
-      <div id="panelUmum" class="mt-6 space-y-4">
-        <p class="text-xs text-[#a1a1aa] leading-relaxed">
-          Pembaca umum dapat langsung masuk menggunakan akun Google tanpa perlu menunggu verifikasi admin.
-        </p>
-        <button onclick="loginUmumGoogle()" class="sharp-soft w-full flex items-center justify-center gap-3 py-3 bg-white text-[#09090b] text-xs font-semibold hover:bg-[#e5e5e5] transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-          </svg>
-          Lanjutkan dengan Google
-        </button>
+      <!-- Umum -->
+      <div id="panelUmum" class="mt-5 space-y-4">
+        <p class="text-xs text-[var(--text-muted)]">Pembaca umum langsung masuk dengan akun Google tanpa perlu menunggu verifikasi.</p>
+        <button onclick="loginUmumGoogle()" class="w-full py-3 bg-white text-[#09090b] text-xs font-semibold border border-black/10">Lanjutkan dengan Google</button>
       </div>
 
-      <form id="panelPenulis" onsubmit="submitPenulisVerification(event)" class="mt-6 space-y-3 hidden">
-        <p class="sharp-soft text-[11px] text-[#d4af37] bg-[#d4af37]/10 border border-[#d4af37]/25 p-3 leading-relaxed">
-          Akun penulis memerlukan kualifikasi. Setelah dikirim, admin akan meninjau sebelum akun aktif.
-        </p>
-        <input id="penulisName" type="text" required placeholder="Nama Lengkap" class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] outline-none" />
-        <input id="penulisEmail" type="email" required placeholder="Email Google" class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] outline-none" />
-        <select id="penulisCategory" class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white outline-none">
-          <option value="ESAI">Esai & Opini</option>
-          <option value="REPORTASE">Reportase & Liputan</option>
-          <option value="GAYA HIDUP">Gaya Hidup</option>
-          <option value="KULTUR">Kultur & Sastra</option>
+      <!-- Penulis -->
+      <form id="panelPenulis" onsubmit="submitPenulisVerification(event)" class="mt-5 space-y-3 hidden">
+        <input id="penulisName" type="text" required placeholder="Nama Lengkap" class="w-full bg-transparent border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none" />
+        <input id="penulisEmail" type="email" required placeholder="Email Google" class="w-full bg-transparent border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none" />
+        <select id="penulisCategory" class="w-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none">
+          <option value="Novel">Novel / Fiksi</option>
+          <option value="Puisi / Sajak">Puisi / Sajak</option>
+          <option value="Publikasi Ilmiah">Publikasi Ilmiah</option>
+          <option value="Esai & Riset">Esai & Riset</option>
         </select>
-        <textarea id="penulisEssay" rows="3" required placeholder="Alasan & contoh singkat karya..." class="sharp-soft w-full bg-[#18181c] border border-white/10 focus:border-[#d4af37]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#71717a] outline-none resize-none"></textarea>
-        <button type="submit" class="sharp-soft w-full py-3 bg-[#d4af37] text-[#09090b] text-xs font-semibold hover:bg-[#e5c14d]">
-          Kirim Pengajuan Verifikasi Penulis
-        </button>
+        <textarea id="penulisEssay" rows="3" required placeholder="Alasan & contoh singkat esai/karya untuk kualifikasi..." class="w-full bg-transparent border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none resize-none"></textarea>
+        <button type="submit" class="gold-gradient-btn w-full py-2.5 text-xs uppercase tracking-wider">Kirim Kualifikasi Penulis</button>
+      </form>
+
+      <!-- Lupa Sandi -->
+      <form id="panelLupa" onsubmit="submitForgotPassword(event)" class="mt-5 space-y-3 hidden">
+        <p class="text-xs text-[var(--text-muted)]">Masukkan email terdaftar untuk menerima tautan verifikasi reset kata sandi.</p>
+        <input id="resetEmail" type="email" required placeholder="Email terdaftar" class="w-full bg-transparent border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none" />
+        <button type="submit" class="gold-gradient-btn w-full py-2.5 text-xs uppercase tracking-wider">Kirim Verifikasi Lupa Sandi</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL DETAIL ARTIKEL ==================== -->
-  <div id="articleModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6" onclick="closeArticleModal(event)">
-    <div class="sharp-soft relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#111114] border border-white/10 shadow-2xl">
-      <button onclick="closeArticleModal()" aria-label="Tutup" class="sharp-soft sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 bg-black/75 border border-white/15 text-white flex items-center justify-center hover:bg-white/20">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
+  <!-- ==================== MODAL DETAIL ARTIKEL + MEDALI & KOMENTAR ==================== -->
+  <div id="articleModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4" onclick="closeArticleModal(event)">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[var(--bg-surface)] border border-[var(--border-color)]">
+      <button onclick="closeArticleModal()" class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 bg-black/75 text-white border border-white/20">✕</button>
       <div id="articleModalContent"></div>
     </div>
   </div>
 
-  <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="sharp-soft fixed bottom-6 right-6 z-[110] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#16161a] border border-[#d4af37]/40 text-white text-xs px-5 py-3 shadow-2xl flex items-center gap-2.5">
-    <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[var(--bg-surface)] border border-[#d4af37] text-xs px-5 py-3 shadow-2xl">
     <span id="toastMessage"></span>
   </div>
 
